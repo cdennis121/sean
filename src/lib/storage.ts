@@ -1,12 +1,12 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as SecureStore from 'expo-secure-store';
-import { Platform } from 'react-native';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as SecureStore from "expo-secure-store";
+import { Platform } from "react-native";
 
-import type { AppStorageData } from '@/src/types/app';
+import type { AppStorageData } from "@/src/types/app";
 
-const APP_DATA_KEY = 'cutline::app-data';
-const SESSION_KEY = 'cutline::session-user';
-const API_KEY_PREFIX = 'cutline::openai-key::';
+const APP_DATA_KEY = "cutline.app-data";
+const SESSION_KEY = "cutline.session-user";
+const API_KEY_PREFIX = "cutline.openai-key.";
 
 const EMPTY_DATA: AppStorageData = {
   users: [],
@@ -14,7 +14,7 @@ const EMPTY_DATA: AppStorageData = {
 };
 
 async function readSecure(key: string) {
-  if (Platform.OS === 'web') {
+  if (Platform.OS === "web") {
     return AsyncStorage.getItem(key);
   }
 
@@ -22,7 +22,7 @@ async function readSecure(key: string) {
 }
 
 async function writeSecure(key: string, value: string) {
-  if (Platform.OS === 'web') {
+  if (Platform.OS === "web") {
     return AsyncStorage.setItem(key, value);
   }
 
@@ -30,7 +30,7 @@ async function writeSecure(key: string, value: string) {
 }
 
 async function deleteSecure(key: string) {
-  if (Platform.OS === 'web') {
+  if (Platform.OS === "web") {
     return AsyncStorage.removeItem(key);
   }
 
